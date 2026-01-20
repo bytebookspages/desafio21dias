@@ -1,0 +1,921 @@
+/* Global Styles */
+:root {
+    --primary-color: #10b981;
+    --primary-dark: #059669;
+    --secondary-color: #ecfdf5;
+    --accent-color: #f59e0b;
+    --text-color: #1f2937;
+    --text-light: #4b5563;
+    --background-color: #ffffff;
+    --section-bg: #f9fafb;
+    --danger-color: #ef4444;
+    --white: #ffffff;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    /* More vibrant gradient */
+    background: linear-gradient(135deg, #d1fae5 0%, #dbeafe 50%, #fef3c7 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    pointer-events: none;
+}
+
+/* Scroll Reveal Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Offer Section with Strong Gradient */
+.offer {
+    padding: 5rem 0;
+    /* Strong, vibrant gradient for impact */
+    background: linear-gradient(135deg, #059669 0%, #3b82f6 100%);
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.offer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.1;
+}
+
+.offer p,
+.offer .old-price,
+.offer .new-price,
+.offer .small-disclaimer,
+.offer .urgency-footer p {
+    color: white !important;
+    /* Force white text on dark gradient */
+}
+
+.offer .offer-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.offer .offer-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.offer .big-price {
+    color: #ffd700;
+    /* Gold for price */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.offer .old-price {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.offer .promo-tag {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.offer .urgency-footer {
+    color: #fca5a5;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+/* Base Animations */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease-out;
+}
+
+.pain-item,
+.benefit-card,
+.testimonial-card {
+    opacity: 0;
+    /* Hidden by default for scroll animation or simple delay */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Staggered delays for grid items */
+.pain-item:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.pain-item:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.pain-item:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.pain-item:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.benefit-card:nth-child(even) {
+    animation-delay: 0.3s;
+}
+
+.benefit-card:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-red {
+    color: var(--danger-color);
+}
+
+.highlight {
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+/* Hero Section */
+.hero {
+    /* Vibrant animated gradient for the initial part */
+    background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%, #8b5cf6 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    padding: 6rem 0 4rem;
+    text-align: center;
+    position: relative;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    color: white;
+    /* Ensure text is white */
+}
+
+.hero h1,
+.hero p,
+.hero .subtitle {
+    color: white !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero .highlight {
+    color: #fcd34d;
+    /* Pop color for highlight on dark bg */
+}
+
+.tagline {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Offer Section - Reverted to Clean Style */
+.offer {
+    padding: 5rem 0;
+    background: linear-gradient(180deg, var(--white) 0%, var(--secondary-color) 100%);
+    text-align: center;
+    color: var(--text-color);
+}
+
+.offer::before {
+    display: none;
+}
+
+/* Remove texture */
+
+.offer p,
+.offer .old-price,
+.offer .new-price,
+.offer .small-disclaimer,
+.offer .urgency-footer p {
+    color: inherit !important;
+    /* Reset forced white */
+}
+
+.offer .offer-header {
+    background-color: var(--text-color);
+    color: var(--white);
+    padding: 2rem;
+    border-bottom: none;
+}
+
+.offer .offer-header h2 {
+    color: var(--white);
+}
+
+.offer .offer-card {
+    background: var(--white);
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e5e7eb;
+    backdrop-filter: none;
+}
+
+.offer .old-price {
+    color: #ef4444 !important;
+    /* Red color for the text */
+    font-size: 1.5rem;
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    /* We will use a pseudo-element for a custom strike */
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.offer .old-price::after {
+    content: '';
+    position: absolute;
+    left: -5%;
+    top: 50%;
+    width: 110%;
+    height: 2px;
+    background-color: #ef4444;
+    /* Thick red line */
+    transform: rotate(-3deg);
+}
+
+.offer .new-price {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin: 0.5rem 0;
+    font-weight: 700;
+}
+
+.offer .big-price {
+    font-size: 4rem;
+    color: var(--primary-dark);
+    line-height: 1;
+    display: block;
+    /* Make it stand out on its own line if needed, or inline-block */
+    margin: 0.5rem 0;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+    animation: pulsePrice 2s infinite ease-in-out;
+}
+
+@keyframes pulsePrice {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.offer .promo-tag {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.offer .promo-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.offer .urgency-footer {
+    margin-top: 3rem;
+    color: var(--danger-color) !important;
+    font-weight: 500;
+    text-shadow: none;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero .subtitle {
+    font-size: 1.125rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+}
+
+/* Buttons */
+.cta-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-transform: uppercase;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.cta-large {
+    font-size: 1.5rem;
+    padding: 1.5rem 4rem;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.cta-button small {
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin-top: 0.25rem;
+    opacity: 0.9;
+    text-transform: none;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Pain Points */
+.pain-points {
+    padding: 5rem 0;
+    background-color: var(--white);
+}
+
+.pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.pain-item {
+    background-color: var(--section-bg);
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.pain-item:hover {
+    transform: translateY(-5px);
+}
+
+.pain-item i {
+    font-size: 2.5rem;
+    color: var(--danger-color);
+    margin-bottom: 1rem;
+}
+
+.pain-conclusion {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 1.25rem;
+    color: var(--text-color);
+}
+
+/* Solution Section */
+.solution {
+    padding: 5rem 0;
+    background-color: var(--secondary-color);
+}
+
+.solution-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.solution-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.solution-image {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotateY(-10deg) rotateX(5deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotateY(-10deg) rotateX(5deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotateY(-10deg) rotateX(5deg);
+    }
+}
+
+.book-mockup {
+    width: 300px;
+    height: 400px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-radius: 10px;
+    box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 2rem;
+    transform: rotateY(-10deg) rotateX(5deg);
+    transition: transform 0.5s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+.book-mockup:hover {
+    transform: rotateY(0deg) rotateX(0deg);
+}
+
+.no-more-list {
+    list-style: none;
+    margin: 1.5rem 0;
+}
+
+.no-more-list li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.no-more-list li i {
+    color: var(--danger-color);
+    margin-right: 0.75rem;
+}
+
+/* Benefits Section */
+.benefits {
+    padding: 5rem 0;
+}
+
+.benefits h2 {
+    margin-bottom: 3rem;
+    font-size: 2.25rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    padding: 2rem;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow);
+}
+
+.benefit-card i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.benefit-subtext {
+    text-align: center;
+    margin-top: 3rem;
+    font-style: italic;
+    color: var(--text-light);
+}
+
+/* Content Preview */
+.content-preview {
+    padding: 5rem 0;
+    background-color: var(--text-color);
+    color: var(--white);
+}
+
+.content-preview h2 {
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.content-list {
+    list-style: none;
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.content-list li {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 1.125rem;
+}
+
+.content-list li i {
+    color: var(--primary-color);
+    margin-right: auto;
+}
+
+/* Detailed Stories (Social Proof) */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.story-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #f3f4f6;
+    transition: transform 0.3s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.story-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 1rem;
+}
+
+.avatar-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.story-meta h4 {
+    margin-bottom: 0px;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+.story-meta span {
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+.story-body {
+    font-size: 0.95rem;
+}
+
+.story-phase {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    border-left: 3px solid #d1d5db;
+}
+
+.story-phase strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--primary-dark);
+}
+
+.result-phase {
+    background-color: #ecfdf5;
+    border-left-color: var(--primary-color);
+}
+
+.story-quote {
+    margin-top: 1.5rem;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    text-align: center;
+    font-weight: 600;
+}
+
+.results-disclaimer {
+    text-align: center;
+    margin-top: 2rem;
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+/* Testimonials */
+.testimonials {
+    padding: 5rem 0;
+    background-color: var(--secondary-color);
+}
+
+.testimonials h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stars {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.testimonial-card p {
+    font-size: 1.125rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.author {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+/* Guarantee */
+.guarantee {
+    padding: 5rem 0;
+}
+
+.guarantee-content {
+    background-color: var(--white);
+    border: 2px dashed var(--primary-color);
+    padding: 3rem;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: 900px;
+}
+
+.guarantee-icon i {
+    font-size: 5rem;
+    color: var(--primary-color);
+}
+
+/* Offer Section Styles Removed - Redefined above for Gradient & Glassmorphism */
+
+/* Footer */
+footer {
+    background-color: var(--text-color);
+    color: #9ca3af;
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.disclaimer {
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Support Section */
+.support-section {
+    padding: 3rem 0;
+    background-color: var(--white);
+    border-top: 1px solid #e5e7eb;
+}
+
+.support-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+}
+
+.whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #25D366;
+    color: white;
+    padding: 0.75rem 2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.whatsapp-button:hover {
+    background-color: #128C7E;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.whatsapp-button i {
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .guarantee-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .solution-wrapper {
+        flex-direction: column-reverse;
+    }
+}
+.story-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.story-image:hover {
+    transform: scale(1.02);
+}
